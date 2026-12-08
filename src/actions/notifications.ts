@@ -38,19 +38,3 @@ export async function markAllNotificationsRead(): Promise<ActionResult> {
   return { ok: true };
 }
 
-export async function createNotification(
-  recipientAccountId: string,
-  type: 'timeline_request' | 'timeline_decision' | 'general',
-  title: string,
-  body: string,
-  link?: string | null,
-) {
-  await db.insert(notifications).values({
-    recipientAccountId,
-    type,
-    title,
-    body,
-    link: link || null,
-    isRead: false,
-  });
-}
