@@ -7,7 +7,7 @@ cd /opt/argos
 git fetch --quiet origin main
 git reset --hard "${1:-origin/main}"   # .env, compose.override.yaml, dan data tidak dilacak git, jadi aman
 
-docker compose build
+docker compose --profile tools build
 docker compose run --rm tools npm run db:migrate
 docker compose up -d --remove-orphans
 

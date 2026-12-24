@@ -224,7 +224,7 @@ Jalankan **satu baris per satu**, tunggu selesai, baru lanjut. Build pertama bis
 
 **[Server]**
 ```bash
-docker compose build
+docker compose --profile tools build
 docker compose run --rm tools npm run db:migrate
 docker compose run --rm tools npm run db:seed
 docker compose up -d
@@ -427,7 +427,7 @@ git push origin main
 ```bash
 cd /opt/argos
 git pull
-docker compose build
+docker compose --profile tools build
 docker compose run --rm tools npm run db:migrate
 docker compose up -d
 docker compose ps
@@ -480,7 +480,7 @@ scp "$env:TEMP\argos.dump" "$env:TEMP\argos-media.tar.gz" notnot@192.168.0.118:/
 ```bash
 cd /opt/argos
 git pull
-docker compose build
+docker compose --profile tools build
 docker compose exec -T db pg_dump -U argos -Fc argos_umn > ~/server-sebelum-sinkron.dump
 ```
 
