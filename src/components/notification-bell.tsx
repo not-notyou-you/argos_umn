@@ -72,7 +72,7 @@ export function NotificationBell({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-ink transition hover:bg-surface-muted hover:border-teal-text focus:outline-none focus:ring-2 focus:ring-brand-light-blue"
+        className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-heading transition hover:bg-surface-muted hover:border-teal-text focus:outline-none focus:ring-2 focus:ring-brand-light-blue"
         aria-label="Notifikasi"
         aria-expanded={isOpen}
       >

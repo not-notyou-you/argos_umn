@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argosmemnon Lab Explorer</title>
+<meta name="claude:search" content="A 3D game for exploring Big Data Lab C509 as Argosmemnon, the ARGOS Club UMN character. Players walk around the lab, meet the computers, displays, meeting areas, server and door, then interact: sit, type, dance, drink, and switch off the lights. Chairs and banners can be knocked around. Low-poly with dark outlines, for phones and laptops.">
+
+<style>
+:root{color-scheme:dark;--gelap:#1c1e23;--terang:#f5f3ee;--api:#ff7a1f;--biru:#66b5c5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#2b2e34;color:var(--terang);font:500 16px/1.5 "Open Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+button{font:700 16px/1 "Open Sans",system-ui,sans-serif;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--biru);outline-offset:3px}
+[hidden]{display:none!important}
+#muat{position:fixed;inset:0;display:grid;place-items:center;background:#2b2e34;font-weight:700}
+#nama{position:fixed;left:0;top:0;padding:6px 12px;border-radius:8px;background:var(--terang);color:var(--gelap);font-weight:800;font-size:14px;line-height:1.3;white-space:nowrap;max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#alat{position:fixed;top:12px;right:12px;display:flex;gap:8px}
+.ikon{width:46px;height:46px;border-radius:12px;background:var(--gelap);display:grid;place-items:center}
+.ikon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bunyi[aria-pressed=true] .bisu,#bunyi[aria-pressed=false] .suara{display:none}
+#aksi{position:fixed;right:16px;bottom:26px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#aksi>button:not(.ikon){min-height:54px;padding:0 22px;border-radius:14px;background:var(--gelap)}
+#aksi>#main{background:var(--api);color:#17181b}
+kbd{display:none;font:inherit;opacity:.6;margin-left:10px}
+#tongkat{position:fixed;left:20px;bottom:26px;width:128px;height:128px;border-radius:50%;background:rgba(28,30,35,.55);touch-action:none;display:grid;place-items:center}
+#tongkat i{width:54px;height:54px;border-radius:50%;background:var(--terang)}
+#petunjuk{position:fixed;left:16px;right:130px;top:12px;margin:0;font-weight:700;pointer-events:none;transition:opacity .4s;text-shadow:0 1px 6px #1c1e23}
+#petunjuk.hilang{opacity:0}#petunjuk .tetikus{display:none}
+#modal{width:min(420px,calc(100vw - 40px));padding:26px 24px 26px;border:0;border-radius:18px;background:var(--terang);color:var(--gelap)}
+#modal::backdrop{background:rgba(18,20,24,.62)}
+#modal[open]{animation:muncul .18s ease-out}@keyframes muncul{from{opacity:0;transform:translateY(10px)}}
+#modal h2{margin:0 48px 10px 0;font-size:22px;line-height:1.2;font-weight:800;text-wrap:balance}#modal p{margin:0}
+#tutup{position:absolute;top:14px;right:14px;width:44px;height:44px;background:transparent}#tutup:hover{background:#e4e1d9}
+@media(pointer:fine){#tongkat{display:none}kbd{display:inline}#aksi{left:0;right:0;flex-direction:row;justify-content:center;align-items:center}#petunjuk .jari{display:none}#petunjuk .tetikus{display:inline}#aksi>button:not(.ikon):hover{filter:brightness(1.12)}}
+@media(pointer:coarse) and (max-height:480px){#tongkat{bottom:14px}#aksi{bottom:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="panggung"></div>
+<p id="petunjuk"><span class="jari">Drag the round stick to walk</span><span class="tetikus">Arrow keys to walk, drag to look around</span></p>
+<div id="nama" hidden></div>
+<div id="alat">
+<button class="ikon" id="rapikan" aria-label="Tidy up the room" title="Tidy up the room"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button>
+<button class="ikon" id="bunyi" aria-pressed="true" aria-label="Turn sound off"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="suara" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="bisu" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+</div>
+<div id="tongkat" aria-hidden="true"><i></i></div>
+<div id="aksi">
+<button class="ikon" id="ganti" aria-label="Pick another nearby object" title="Pick another object (Tab)" hidden><svg viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
+<button id="kenal" hidden>Meet<kbd>Q</kbd></button>
+<button id="main" hidden>Interact<kbd>E</kbd></button>
+<button id="selesai" hidden>Done<kbd>E</kbd></button>
+</div>
+<dialog id="modal" aria-labelledby="mNama"><h2 id="mNama"></h2><p id="mIsi"></p><button class="ikon" id="tutup" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></dialog>
+<div id="muat">Preparing the lab…</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="./main.js"></script>
+</body></html>

@@ -1,7 +1,7 @@
 import { asc, eq } from 'drizzle-orm';
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { resetPassword } from '@/actions/members';
+import { emailTemporaryPassword, resetPassword } from '@/actions/members';
 import { ActionButton } from '@/components/forms';
 import { Notice, PageHeader, buttonClass } from '@/components/ui';
 import { db } from '@/db';
@@ -31,7 +31,7 @@ export default async function SystemPage() {
             {account.id === user.accountId ? (
               <Link href="/account/password" className={buttonClass('secondary')}>{auth('changeTitle')}</Link>
             ) : (
-              user.kind === 'system' && <ActionButton action={resetPassword.bind(null, account.id)} label={t('resetPassword')} />
+              user.kind === 'system' && <ActionButton action={resetPassword.bind(null, account.id)} label={t('resetPassword')} emailAction={emailTemporaryPassword.bind(null, account.id)} />
             )}
           </li>
         ))}

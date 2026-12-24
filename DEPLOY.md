@@ -412,6 +412,8 @@ Selesai. Website sudah online.
 
 Pakai bagian ini setiap kali ada perubahan **kode atau tampilan**. Isi database server (akun, project, foto yang diunggah komite) **tidak berubah**, dan link publik juga tetap sama.
 
+Deploy otomatis dari GitHub belum dipasang; rencananya ada di [CICD.md](CICD.md).
+
 **[Laptop]**
 ```powershell
 cd D:\NOT-NOTYOU-YOU\argos_umn
@@ -440,6 +442,8 @@ Jika ada perubahan di folder `worker/`, deploy ulang juga Worker-nya:
 cd D:\NOT-NOTYOU-YOU\argos_umn\worker
 npx wrangler deploy
 ```
+
+
 
 ---
 

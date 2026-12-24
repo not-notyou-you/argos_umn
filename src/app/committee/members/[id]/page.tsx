@@ -8,6 +8,7 @@ import {
   deleteMember,
   deleteMemberPosition,
   resetPassword,
+  emailTemporaryPassword,
   setAccountActive,
   setMemberInvolvement,
   setMemberStatus,
@@ -118,7 +119,7 @@ export default async function EditMember({ params, searchParams }: { params: Pro
             <dd>{account.lastLoginAt ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(account.lastLoginAt) : t('never')}</dd>
           </dl>
           <div className="flex flex-wrap gap-3">
-            <ActionButton action={resetPassword.bind(null, account.id)} label={t('resetPassword')} />
+            <ActionButton action={resetPassword.bind(null, account.id)} label={t('resetPassword')} emailAction={emailTemporaryPassword.bind(null, account.id)} />
             {account.id !== user.accountId && <ActionButton action={setAccountActive.bind(null, account.id, !account.isActive)} label={account.isActive ? t('deactivate') : t('activate')} />}
           </div>
         </Card>

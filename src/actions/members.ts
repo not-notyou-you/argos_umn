@@ -1,6 +1,7 @@
 'use server';
 
 import { and, count, eq } from 'drizzle-orm';
+import { headers } from 'next/headers';
 import { forbidden, redirect } from 'next/navigation';
 import { z } from 'zod';
 import { db } from '@/db';
@@ -22,7 +23,9 @@ import {
 import { monthEnd, monthStart, todayInJakarta } from '@/lib/access';
 import { audit } from '@/lib/audit';
 import { isProjectMember, requireCommittee, requireMember } from '@/lib/auth';
-import { hashPassword, temporaryPassword } from '@/lib/password';
+import { emailConfigured, sendEmail } from '@/lib/email';
+import { temporaryPasswordEmail } from '@/lib/email-templates';
+import { hashPassword, temporaryPassword, verifyPassword } from '@/lib/password';
 import { safeHttpUrl, slugify } from '@/lib/util';
 import type { ActionResult } from './types';
 
@@ -403,6 +406,30 @@ export async function resetPassword(accountId: string): Promise<ActionResult> {
   await db.delete(sessions).where(eq(sessions.accountId, id));
   await audit(user.accountId, 'account.reset_password', 'account', id);
   return { ok: true, temporaryPassword: password };
+}
+
+/**
+ * Kirim username dan password sementara ke email yang diketik komite.
+ * Password dicek terhadap hash, jadi action ini tidak bisa dipakai mengirim isi bebas.
+ */
+export async function emailTemporaryPassword(accountId: string, password: string, email: string): Promise<ActionResult> {
+  const user = await requireCommittee();
+  const id = uuid.parse(accountId);
+  const to = z.string().trim().email().max(254).safeParse(email);
+  if (!to.success) return { error: 'committee.emailInvalid' };
+  if (!emailConfigured()) return { error: 'committee.emailNotConfigured' };
+  const [account] = await db.select().from(accounts).where(eq(accounts.id, id));
+  if (!account || !account.mustChangePassword || typeof password !== 'string' || password.length > 128) return { error: 'common.error' };
+  if (account.kind === 'system' && user.kind !== 'system') forbidden();
+  if (!(await verifyPassword(account.passwordHash, password))) return { error: 'common.error' };
+  const h = await headers();
+  const host = h.get('x-forwarded-host') ?? h.get('host');
+  const base = (process.env.PUBLIC_BASE_URL || (host ? `${h.get('x-forwarded-proto') ?? 'http'}://${host}` : '')).replace(/\/$/, '');
+  const mail = temporaryPasswordEmail({ username: account.username, password, base });
+  const sent = await sendEmail(to.data, mail.subject, mail.text, mail.html);
+  if (!sent) return { error: 'committee.emailFailed' };
+  await audit(user.accountId, 'account.email_temp_password', 'account', id, { to: to.data });
+  return { ok: true };
 }
 
 export async function setAccountActive(accountId: string, isActive: boolean): Promise<ActionResult> {

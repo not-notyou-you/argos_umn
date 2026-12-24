@@ -20,7 +20,8 @@
     "proposals": "Usulan Project",
     "dashboard": "Dashboard",
     "timeline": "Timeline",
-    "notifications": "Notifikasi"
+    "notifications": "Notifikasi",
+    "forgelab": "ForgeLab"
   },
   "home": {
     "viewProjects": "Lihat Project",
@@ -381,7 +382,14 @@
     "kindJoinActivity": "Peserta aktivitas",
     "joinNotOpen": "Project ini sudah tidak open recruitment.",
     "noPendingTab": "Tidak ada request yang menunggu di kategori ini.",
-    "noHistory": "Belum ada keputusan."
+    "noHistory": "Belum ada keputusan.",
+    "sendTo": "Kirim ke",
+    "send": "Kirim",
+    "sending": "Mengirim…",
+    "emailSent": "Email terkirim ke {email}.",
+    "emailInvalid": "Alamat email tidak valid.",
+    "emailNotConfigured": "Pengiriman email belum diatur di server (BREVO_API_KEY).",
+    "emailFailed": "Email gagal dikirim. Coba lagi nanti."
   },
   "timeline": {
     "title": "Timeline",
@@ -456,5 +464,10 @@
     "committeeTitle": "Usulan project",
     "approveNote": "Jika diterima, project dibuat berstatus Open Recruitment, langsung dipublikasikan, dan pengusul menjadi anggota.",
     "label": "Usulan"
+  },
+  "forgelab": {
+    "title": "ForgeLab",
+    "description": "Big Data Laboratory Universitas Multimedia Nusantara (C509)",
+    "fullscreen": "Buka layar penuh"
   }
 }

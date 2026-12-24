@@ -90,7 +90,7 @@ export default async function MemberDashboardPage() {
           </Link>
           <Link
             href="/me/proposals"
-            className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-muted transition"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-surface px-4 py-2 text-xs font-semibold text-heading hover:bg-surface-muted transition"
           >
             <Lightbulb className="h-3.5 w-3.5" /> Usulan Baru
           </Link>
@@ -150,7 +150,7 @@ export default async function MemberDashboardPage() {
             <span
               className={`rounded-sm p-2 ${
                 overdueItems.length > 0
-                  ? 'bg-red-100 text-danger animate-pulse'
+                  ? 'bg-danger-soft text-danger animate-pulse'
                   : 'bg-surface-muted text-gray-400'
               }`}
             >
@@ -233,7 +233,7 @@ export default async function MemberDashboardPage() {
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-bold text-heading truncate">{item.title}</span>
                           {isOverdue && (
-                            <span className="rounded-xs bg-red-100 text-danger px-1.5 py-0.5 text-[10px] font-bold">
+                            <span className="rounded-xs bg-danger-soft text-danger px-1.5 py-0.5 text-[10px] font-bold">
                               Terlambat
                             </span>
                           )}

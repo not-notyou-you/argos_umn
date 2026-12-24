@@ -97,5 +97,5 @@ export async function changePasswordAction(_previous: ActionResult | null, formD
   await db.update(accounts).set({ passwordHash: await hashPassword(next), mustChangePassword: false }).where(eq(accounts.id, account.id));
   await db.delete(sessions).where(eq(sessions.accountId, account.id));
   await createSession(account.id);
-  redirect(user.memberId ? '/me/profile' : '/committee');
+  redirect(user.memberId ? '/me' : '/committee');
 }

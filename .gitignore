@@ -24,3 +24,5 @@ playwright-report/
 # Demo accounts data
 src/db/demo-accounts.ts
 demo-credentials.txt
+
+compose.override.yaml

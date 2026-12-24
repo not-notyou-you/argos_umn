@@ -54,9 +54,19 @@ export function ActionForm({
   );
 }
 
-export function TemporaryPassword({ value }: { value: string }) {
+export function TemporaryPassword({
+  value,
+  emailAction,
+}: {
+  value: string;
+  emailAction?: (password: string, email: string) => Promise<ActionResult>;
+}) {
   const t = useTranslations('committee');
+  const root = useTranslations();
   const [copied, setCopied] = useState(false);
+  const [email, setEmail] = useState('');
+  const [sending, startSend] = useTransition();
+  const [sent, setSent] = useState<ActionResult | null>(null);
   return (
     <div className="rounded-sm border-l-4 border-brand-orange bg-surface-muted p-3">
       <p className="font-semibold text-heading">{t('tempTitle')}</p>
@@ -74,6 +84,31 @@ export function TemporaryPassword({ value }: { value: string }) {
         </button>
       </div>
       <p className="mt-1 text-sm leading-[22px]">{t('tempWarn')}</p>
+      {emailAction && (
+        <form
+          className="mt-3 flex flex-col gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            startSend(async () => setSent((await emailAction(value, email)) ?? {}));
+          }}
+        >
+          <label htmlFor="temp-email" className="font-semibold text-heading">{t('sendTo')}</label>
+          <input
+            id="temp-email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => { setEmail(e.target.value); setSent(null); }}
+            placeholder="nama@contoh.com"
+            className="min-h-11 w-full max-w-sm rounded-sm border border-line bg-surface px-3 text-heading focus:border-teal-solid focus:outline-none"
+          />
+          <div>
+            <Button type="submit" disabled={sending}>{sending ? t('sending') : t('send')}</Button>
+          </div>
+          {sent?.ok && <Notice tone="success">{t('emailSent', { email })}</Notice>}
+          {sent?.error && <Notice tone="error">{root(sent.error)}</Notice>}
+        </form>
+      )}
     </div>
   );
 }
@@ -105,11 +140,13 @@ export function ActionButton({
   label,
   variant = 'secondary',
   confirmText,
+  emailAction,
 }: {
   action: () => Promise<ActionResult>;
   label: string;
   variant?: ButtonVariant;
   confirmText?: string;
+  emailAction?: (password: string, email: string) => Promise<ActionResult>;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -133,7 +170,7 @@ export function ActionButton({
         {label}
       </Button>
       {result?.error && <Notice tone="error">{t(result.error)}</Notice>}
-      {result?.temporaryPassword && <TemporaryPassword value={result.temporaryPassword} />}
+      {result?.temporaryPassword && <TemporaryPassword value={result.temporaryPassword} emailAction={emailAction} />}
     </div>
   );
 }

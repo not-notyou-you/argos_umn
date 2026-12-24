@@ -3,6 +3,9 @@ x-app-env: &app-env
   DATABASE_URL: postgres://argos:${POSTGRES_PASSWORD}@db:5432/argos_umn
   MEDIA_DIR: /data/media
   ORIGIN_SHARED_SECRET: ${ORIGIN_SHARED_SECRET:-}
+  BREVO_API_KEY: ${BREVO_API_KEY:-}
+  BREVO_SENDER_EMAIL: ${BREVO_SENDER_EMAIL:-}
+  BREVO_SENDER_NAME: ${BREVO_SENDER_NAME:-}
 
 services:
   app:

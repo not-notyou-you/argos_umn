@@ -24,6 +24,7 @@ export async function getPublicNav() {
       { href: `${prefix}/activities`, label: t('activities') },
       { href: `${prefix}/members`, label: t('members') },
       { href: `${prefix}/galleries`, label: t('galleries') },
+      { href: `${prefix}/forgelab`, label: t('forgelab') },
     ],
   };
 }

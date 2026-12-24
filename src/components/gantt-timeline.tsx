@@ -1783,7 +1783,7 @@ function ExtensionRequestDialog({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-sm p-1 text-gray-400 hover:bg-surface-muted hover:text-ink cursor-pointer"
+            className="rounded-sm p-1 text-gray-400 hover:bg-surface-muted hover:text-heading cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -1822,7 +1822,7 @@ function ExtensionRequestDialog({
                   name="proposedStart"
                   required
                   defaultValue={item.startDate}
-                  className="mt-1 w-full rounded-sm border border-line bg-surface px-3 py-1.5 text-xs text-ink focus:border-teal-solid focus:outline-none"
+                  className="mt-1 w-full rounded-sm border border-line bg-surface px-3 py-1.5 text-xs text-heading focus:border-teal-solid focus:outline-none"
                 />
               </div>
               <div>
@@ -1832,7 +1832,7 @@ function ExtensionRequestDialog({
                   name="proposedEnd"
                   required
                   defaultValue={item.endDate}
-                  className="mt-1 w-full rounded-sm border border-line bg-surface px-3 py-1.5 text-xs text-ink focus:border-teal-solid focus:outline-none"
+                  className="mt-1 w-full rounded-sm border border-line bg-surface px-3 py-1.5 text-xs text-heading focus:border-teal-solid focus:outline-none"
                 />
               </div>
             </div>
@@ -1848,7 +1848,7 @@ function ExtensionRequestDialog({
                 rows={3}
                 maxLength={1000}
                 placeholder="Jelaskan alasan mengapa deadline terlambat (misal: kendala pengadaan komponen, pengujian integrasi server, dll.)..."
-                className="mt-1 w-full rounded-sm border border-line bg-surface p-2.5 text-xs text-ink placeholder:text-gray-400 focus:border-teal-solid focus:outline-none"
+                className="mt-1 w-full rounded-sm border border-line bg-surface p-2.5 text-xs text-heading placeholder:text-gray-400 focus:border-teal-solid focus:outline-none"
               />
             </div>
 
@@ -1862,7 +1862,7 @@ function ExtensionRequestDialog({
                 name="evidenceUrl"
                 maxLength={500}
                 placeholder="https://github.com/... atau Google Drive"
-                className="mt-1 w-full rounded-sm border border-line bg-surface px-3 py-1.5 text-xs text-ink placeholder:text-gray-400 focus:border-teal-solid focus:outline-none"
+                className="mt-1 w-full rounded-sm border border-line bg-surface px-3 py-1.5 text-xs text-heading placeholder:text-gray-400 focus:border-teal-solid focus:outline-none"
               />
             </div>
 

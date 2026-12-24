@@ -17,7 +17,7 @@ function contentSecurityPolicy(nonce: string) {
     "media-src 'self' blob:",
     "font-src 'self'",
     "connect-src 'self'",
-    'frame-src https://www.youtube-nocookie.com https://drive.google.com',
+    "frame-src 'self' https://www.youtube-nocookie.com https://drive.google.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -25,10 +25,30 @@ function contentSecurityPolicy(nonce: string) {
   ].join('; ');
 }
 
+// Game ForgeLab (public/forgelab-game) berjalan di iframe halaman /forgelab.
+// Hash milik importmap inline di index.html; hitung ulang bila importmap diubah.
+const GAME_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'sha256-DMUMbakyPffSnql8XgUOiWKLXyTzINB6e9E0l4EGHiI='",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "media-src 'self' data: blob:",
+  "connect-src 'self' data: blob:",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join('; ');
+
 export function proxy(request: NextRequest) {
   // Pada Fase B URL tunnel bersifat publik, jadi hanya Worker yang boleh masuk.
   if (secret && request.headers.get('x-origin-secret') !== secret) {
     return new NextResponse('Forbidden', { status: 403 });
+  }
+
+  if (request.nextUrl.pathname.startsWith('/forgelab-game/')) {
+    const response = NextResponse.next();
+    response.headers.set('Content-Security-Policy', GAME_CSP);
+    return response;
   }
 
   const nonce = btoa(crypto.randomUUID());
