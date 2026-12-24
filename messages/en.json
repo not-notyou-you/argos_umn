@@ -217,7 +217,11 @@
     "notFoundBody": "The page you're looking for doesn't exist or has moved.",
     "home": "Back to home",
     "seeProjects": "See projects",
-    "errorTitle": "Something went wrong."
+    "errorTitle": "Something went wrong.",
+    "serverTitle": "Something jammed in the engine room.",
+    "serverBody": "The server hit a problem or was just updated. Reload the page; if it keeps happening, try again in a few minutes.",
+    "reload": "Reload",
+    "code": "Code"
   },
   "me": {
     "profile": "My Profile",

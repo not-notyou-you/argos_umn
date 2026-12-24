@@ -217,7 +217,11 @@
     "notFoundBody": "Halaman yang kamu cari tidak ada atau sudah dipindahkan.",
     "home": "Kembali ke beranda",
     "seeProjects": "Lihat project",
-    "errorTitle": "Terjadi kesalahan."
+    "errorTitle": "Terjadi kesalahan.",
+    "serverTitle": "Ada yang macet di ruang mesin.",
+    "serverBody": "Server sedang bermasalah atau baru saja diperbarui. Muat ulang halaman; kalau masih terjadi, coba lagi beberapa menit lagi.",
+    "reload": "Muat ulang",
+    "code": "Kode"
   },
   "me": {
     "profile": "My Profile",
